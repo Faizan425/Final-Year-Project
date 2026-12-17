@@ -1,0 +1,39 @@
+{
+  "dataset": {
+    "total_rows": 19679,
+    "train_rows": 10897,
+    "val_rows": 2161,
+    "test_rows": 6553,
+    "unassigned_boundary_rows": 68,
+    "missing_demand_total": 105,
+    "train_start_utc": "2021-01-01T00:00:00Z",
+    "train_end_utc": "2022-03-31T00:00:00Z",
+    "val_start_utc": "2022-04-01T00:00:00Z",
+    "val_end_utc": "2022-06-30T00:00:00Z",
+    "test_start_utc": "2022-07-01T00:00:00Z",
+    "test_end_utc": "2023-03-31T00:00:00Z"
+  },
+  "test_manifest": {
+    "num_windows": 6530,
+    "horizon_hours": 24,
+    "total_cells": 156720,
+    "valid_observations_2d": 156360,
+    "masked_missing_cells_2d": 360,
+    "valid_windows_1d": 6229,
+    "valid_observations_1d": 149496,
+    "target_mean_2d": 3.6196295887695062,
+    "target_var_2d_ddof0": 1.8022168920469275,
+    "target_std_2d_ddof0": 1.3424667191580308,
+    "evt_threshold_lps": 7.17,
+    "n_peak_observations_2d": 3696,
+    "n_normal_observations_2d": 152664,
+    "representative_peak_window_idx": 483,
+    "representative_peak_origin_utc": "2022-07-21T02:00:00Z"
+  },
+  "integrity_checks": {
+    "seasonal_naive_matches_clean_npz": true,
+    "clean_npz_actual_matches_manifest": true,
+    "all_seed_actuals_match_manifest": true,
+    "all_per_seed_identities_verified": true
+  }
+}

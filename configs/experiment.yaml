@@ -1,0 +1,109 @@
+# Experiment Configuration for BWDF DMA 3 Water Demand Forecasting
+
+data:
+  raw_inflow_path: "data/raw/InflowData.xlsx"
+  raw_weather_path: "data/raw/WeatherData.xlsx"
+  processed_data_path: "data/processed/bwdf_dma3_preprocessed.csv"
+  dma_id: "DMA 3"
+  target_col: "demand_lps"
+  
+  feature_cols:
+    - "demand_lps"
+    - "temperature_c"
+    - "rainfall_mm"
+    - "humidity_pct"
+    - "wind_speed_kmh"
+    - "hour_sin"
+    - "hour_cos"
+    - "dow_sin"
+    - "dow_cos"
+    - "doy_sin"
+    - "doy_cos"
+    - "is_weekend"
+    - "is_dst"
+
+  # Explicit date splits
+  train_start: "2021-01-01"
+  train_end: "2022-03-31"
+  val_start: "2022-04-01"
+  val_end: "2022-06-30"
+  test_start: "2022-07-01"
+  test_end: "2023-03-31"
+
+task:
+  lookback_hours: 168
+  horizon_hours: 24
+  frequency: "H"
+
+training:
+  seed: 42
+  batch_size: 64
+  epochs: 50
+  learning_rate: 0.001
+  patience: 10
+  weight_decay: 1e-5
+  quick_mode: false
+
+models:
+  lstm:
+    hidden_size: 64
+    num_layers: 2
+    dropout: 0.1
+    
+  gru:
+    hidden_size: 64
+    num_layers: 2
+    dropout: 0.1
+    
+  vanilla_transformer:
+    d_model: 64
+    n_heads: 4
+    num_encoder_layers: 2
+    feedforward_dim: 128
+    dropout: 0.1
+
+  itransformer:
+    d_model: 64
+    n_heads: 4
+    num_encoder_layers: 2
+    feedforward_dim: 128
+    dropout: 0.1
+
+  seasonal_memory:
+    recent_window: 168
+    seasonal_window: 24
+    seasonal_tolerance_days: 7
+    num_peak_windows: 2
+    peak_window: 24
+    max_search_window_days: 365
+    
+  evt:
+    threshold_percentile: 0.95
+    lambda_evt: 0.1
+
+  arima:
+    order_search:
+      - [0, 1, 1]
+      - [1, 1, 0]
+      - [1, 1, 1]
+      
+  sarima:
+    order_search:
+      - [0, 1, 1]
+      - [1, 1, 0]
+    seasonal_period: 24
+    refit_interval_hours: 24
+
+output:
+  results_dir: "results/run_02_clean"
+  model_dir: "results/run_02_clean/models"
+  metrics_dir: "results/run_02_clean/metrics"
+  predictions_dir: "results/run_02_clean/predictions"
+  plots_dir: "results/run_02_clean/plots"
+  ablations_dir: "results/run_02_clean/ablations"
+  data_dir: "results/run_02_clean/data"
+  audit_dir: "results/run_02_clean/audit"
+
+api:
+  host: "127.0.0.1"
+  port: 8000

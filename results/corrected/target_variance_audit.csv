@@ -1,0 +1,20 @@
+Artifact,Model,n_obs,Mask_Protocol,RMSE,R2,Implied_Var_from_RMSE_R2,Actual_Target_Var
+results/metrics/model_comparison.csv (Stale Nov-Mar),Seasonal Naive,70320,1D_window (all 1 in old test),0.37747125777726737,0.7962848663918948,0.6994303659445121,0.6994304060935974
+results/metrics/model_comparison.csv (Stale Nov-Mar),ARIMA,70320,1D_window (all 1 in old test),0.7980318045165697,0.08946652586356818,0.6994303659445122,0.6994304060935974
+results/metrics/model_comparison.csv (Stale Nov-Mar),SARIMA,70320,1D_window (all 1 in old test),0.5056623559430709,0.6344247681145404,0.6994303659445121,0.6994304060935974
+results/run_02_clean/metrics/model_comparison.csv (Clean 1D Mask),Seasonal Naive,149496,1D_window,0.564775051497391,0.8215174742906677,1.7871265409664845,1.7871265409664172
+results/run_02_clean/metrics/model_comparison.csv (Clean 1D Mask),ARIMA,149496,1D_window,1.4656441213041158,-0.20199249525532004,1.7871265409664847,1.7871265409664172
+results/run_02_clean/metrics/model_comparison.csv (Clean 1D Mask),SARIMA,149496,1D_window,0.7356031651104644,0.6972167308153244,1.7871265409664845,1.7871265409664172
+results/run_02_clean/metrics/model_comparison.csv (Clean 1D Mask),iTransformer,149496,1D_window,0.5094856023788452,0.8547525405883789,1.7871264673602023,1.7871265409664172
+results/run_02_clean/metrics/model_comparison.csv (Clean 1D Mask),Vanilla_Transformer,149496,1D_window,0.5395150780677795,0.8371259570121765,1.7871265066112667,1.7871265409664172
+results/run_02_clean/metrics/model_comparison.csv (Clean 1D Mask),GRU,149496,1D_window,0.5828099846839905,0.8099365234375,1.7871265136816425,1.7871265409664172
+results/corrected/overall_metrics_summary.csv (Canonical 2D Mask),Seasonal Naive,156360,2D_observation,0.5616647657583637,0.8249559692362581,1.8022168920469268,1.8022168920469275
+results/corrected/overall_metrics_summary.csv (Canonical 2D Mask),ARIMA,156360,2D_observation,1.4676279300190012,-0.19515678189291585,1.8022168920469273,1.8022168920469275
+results/corrected/overall_metrics_summary.csv (Canonical 2D Mask),SARIMA,156360,2D_observation,0.7315332195450981,0.7030652339018904,1.802216892046928,1.8022168920469275
+results/corrected/overall_metrics_summary.csv (Canonical 2D Mask),LSTM,156360,2D_observation,0.6602494899146639,0.7578289521291185,1.8000887916420076,1.8022168920469275
+results/corrected/overall_metrics_summary.csv (Canonical 2D Mask),GRU,156360,2D_observation,0.5674585958566009,0.8212957866545922,1.801911952625038,1.8022168920469275
+results/corrected/overall_metrics_summary.csv (Canonical 2D Mask),Vanilla_Transformer,156360,2D_observation,0.5655967694056572,0.8223807038048552,1.8010413981747355,1.8022168920469275
+results/corrected/overall_metrics_summary.csv (Canonical 2D Mask),iTransformer,156360,2D_observation,0.5137490770948351,0.8533985904061799,1.8003791024047633,1.8022168920469275
+results/corrected/overall_metrics_summary.csv (Canonical 2D Mask),Transformer_Seasonal_Memory,156360,2D_observation,0.5799228281754308,0.8133005450926154,1.8013469123722012,1.8022168920469275
+results/corrected/overall_metrics_summary.csv (Canonical 2D Mask),Transformer_EVT,156360,2D_observation,0.5706467523793445,0.8191637734930928,1.8007327530065156,1.8022168920469275
+results/corrected/overall_metrics_summary.csv (Canonical 2D Mask),Transformer_Proposed,156360,2D_observation,0.6601064510760967,0.7576197986896518,1.7977562705063883,1.8022168920469275
